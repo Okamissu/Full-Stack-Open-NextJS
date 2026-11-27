@@ -21,3 +21,10 @@ export const addNote = (content: string, important: boolean) => {
 export const getNoteById = (id: number) => {
   return notes.find((n) => id === n.id);
 };
+
+export const toggleImportance = (id: number) => {
+  const note = getNoteById(id);
+  if (note) {
+    note.important = !note.important;
+  }
+};
