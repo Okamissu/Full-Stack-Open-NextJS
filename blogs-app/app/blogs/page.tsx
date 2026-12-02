@@ -1,11 +1,25 @@
 import { getBlogs } from '../services/blogs';
 import Link from 'next/link';
 
-const Blogs = () => {
-  const blogs = getBlogs();
+const Blogs = async ({ searchParams }: { searchParams: Promise<{ title?: string }> }) => {
+  const { title: searchedTitle } = await searchParams;
+  const allBlogs = getBlogs();
+  const blogs = searchedTitle
+    ? allBlogs.filter((b) => b.title.toLowerCase().includes(searchedTitle.toLowerCase()))
+    : allBlogs;
+
   return (
     <div>
       <h2>Blogs</h2>
+      <form>
+        <input
+          aria-label="Search for a blog"
+          type="text"
+          name="title"
+          defaultValue={searchedTitle}
+        />
+        <button type="submit">Search</button>
+      </form>
       <dl className="flex flex-col gap-2">
         {blogs.map((blog) => (
           <div key={blog.id}>
