@@ -40,6 +40,10 @@ export const getBlogs = () => {
   return blogs;
 };
 
+export const getBlogById = (id: number) => {
+  return blogs.find((b) => id === b.id);
+};
+
 export const addBlog = (title: string, author: string, url: string) => {
   const nextId = blogs.reduce((max, item) => Math.max(max, item.id), 0) + 1;
 
