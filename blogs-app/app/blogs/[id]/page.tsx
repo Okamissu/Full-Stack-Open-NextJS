@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getBlogById } from '@/app/services/blogs';
+import { likeBlog } from '@/app/actions/blogs';
 
 const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -8,12 +9,16 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   if (!blog) notFound();
 
   return (
-    <div>
+    <form action={likeBlog} className="flex flex-col items-start">
       <h2>{blog.title}</h2>
       <p>Author: {blog.author}</p>
-      <p>{blog.likes} likes</p>
-      <a href={blog.url}> {blog.url}</a>
-    </div>
+      <p>Likes: {blog.likes}</p>
+      <p>
+        URL: <a href={blog.url}>{blog.url}</a>
+      </p>
+      <input type="hidden" name="id" value={blog.id} />
+      <button type="submit">Like</button>
+    </form>
   );
 };
 

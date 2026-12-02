@@ -37,7 +37,7 @@ const blogs = [
 ];
 
 export const getBlogs = () => {
-  return blogs;
+  return blogs.sort((a, b) => b.likes - a.likes);
 };
 
 export const getBlogById = (id: number) => {
@@ -48,4 +48,12 @@ export const addBlog = (title: string, author: string, url: string) => {
   const nextId = blogs.reduce((max, item) => Math.max(max, item.id), 0) + 1;
 
   blogs.push({ id: nextId, title: title, author: author, url: url, likes: 0 });
+};
+
+export const incrementBlogLikes = (id: number) => {
+  const blog = getBlogById(id);
+
+  if (blog) {
+    blog.likes++;
+  }
 };
