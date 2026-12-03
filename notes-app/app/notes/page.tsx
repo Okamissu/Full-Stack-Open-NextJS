@@ -1,5 +1,4 @@
 import { getNotes } from '../services/notes';
-import Link from 'next/link';
 import NoteList from './NoteList';
 
 const Notes = () => {
