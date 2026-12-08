@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 const Blogs = async ({ searchParams }: { searchParams: Promise<{ title?: string }> }) => {
   const { title: searchedTitle } = await searchParams;
-  const allBlogs = getBlogs();
+  const allBlogs = await getBlogs();
   const blogs = searchedTitle
     ? allBlogs.filter((b) => b.title.toLowerCase().includes(searchedTitle.toLowerCase()))
     : allBlogs;
