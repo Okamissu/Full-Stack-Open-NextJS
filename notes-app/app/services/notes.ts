@@ -10,7 +10,7 @@ export const getNotes = async (importantOnly: boolean) => {
 };
 
 export const addNote = async (content: string, important: boolean) => {
-  await db.insert(notes).values({ content, important });
+  await db.insert(notes).values({ content, important, userId: 1 });
 };
 
 export const getNoteById = async (id: number) => {
