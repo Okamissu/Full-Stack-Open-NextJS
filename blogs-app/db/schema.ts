@@ -1,3 +1,4 @@
+import { relations } from 'drizzle-orm';
 import { pgTable, integer, text } from 'drizzle-orm/pg-core';
 
 export const blogs = pgTable('blogs', {
@@ -6,4 +7,24 @@ export const blogs = pgTable('blogs', {
   author: text('author').notNull(),
   url: text('url').notNull(),
   likes: integer('likes').notNull().default(0),
+  userId: integer('user_id')
+    .notNull()
+    .references(() => users.id),
 });
+
+export const users = pgTable('users', {
+  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+  username: text('username').notNull().unique(),
+  name: text('name').notNull(),
+});
+
+export const userRelations = relations(users, ({ many }) => ({
+  blogs: many(blogs),
+}));
+
+export const blogsRelations = relations(blogs, ({ one }) => ({
+  user: one(users, {
+    fields: [blogs.userId],
+    references: [users.id],
+  }),
+}));

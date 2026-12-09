@@ -11,8 +11,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {' | '}
           <Link href="/blogs">Blogs</Link>
           {' | '}
-          <Link href="/blogs/new">Create New</Link>
+          <Link href="/users">Users</Link>
           {' | '}
+          <Link href="/blogs/new">Create New</Link>
         </nav>
         <main>{children}</main>
       </body>
