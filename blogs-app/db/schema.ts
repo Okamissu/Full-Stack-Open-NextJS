@@ -16,6 +16,7 @@ export const users = pgTable('users', {
   id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
   username: text('username').notNull().unique(),
   name: text('name').notNull(),
+  passwordHash: text('password_hash').notNull().default(''),
 });
 
 export const userRelations = relations(users, ({ many }) => ({
