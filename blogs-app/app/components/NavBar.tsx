@@ -24,6 +24,7 @@ const NavBar = () => {
       ) : (
         <>
           <Link href="/login">Login</Link>
+          {' | '}
           <Link href="/register">Register</Link>
         </>
       )}
