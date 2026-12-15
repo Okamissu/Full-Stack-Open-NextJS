@@ -23,7 +23,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
   const showNotification = (msg: string, notifType: NotificationType = 'success') => {
     setMessage(msg);
     setType(notifType);
-    setTimeout(() => setMessage('5000'), 5000);
+    setTimeout(() => setMessage(''), 5000);
   };
 
   return (
