@@ -1,6 +1,6 @@
 import { eq, sql } from 'drizzle-orm';
 import { db } from '@/db';
-import { blogs } from '@/db/schema';
+import { blogs, readingList } from '@/db/schema';
 import { getCurrentUser } from './session';
 
 export const getBlogs = async () => {
@@ -20,7 +20,14 @@ export const addBlog = async (title: string, author: string, url: string) => {
 
   if (!user) throw new Error('Not logged in');
 
-  await db.insert(blogs).values({ title, author, url, userId: user.id });
+  const [blog] = await db
+    .insert(blogs)
+    .values({ title, author, url, userId: user.id })
+    .returning({ id: blogs.id });
+
+  if (!blog) throw new Error('Blog could not be created');
+
+  await db.insert(readingList).values({ userId: user.id, blogId: blog.id });
 };
 
 export const incrementBlogLikes = async (id: number) => {

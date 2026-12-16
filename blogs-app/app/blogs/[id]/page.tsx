@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation';
 import { getBlogById } from '@/app/services/blogs';
 import { likeBlog } from '@/app/actions/blogs';
+import { getCurrentUser } from '@/app/services/session';
+import { getReadingListEntry } from '@/app/services/reading-list';
+import { addBlogToReadingList } from '@/app/actions/reading-list';
 
 const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
@@ -8,8 +11,13 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 
   if (!blog) notFound();
 
+  const user = await getCurrentUser();
+  const isOwner = user?.id === blog.userId;
+  const readingListEntry =
+    user && !isOwner ? await getReadingListEntry(user.id, blog.id) : undefined;
+
   return (
-    <form action={likeBlog} className="flex flex-col items-start card">
+    <div className="flex flex-col items-start card">
       <h2>{blog.title}</h2>
       <p>Author: {blog.author}</p>
       <p>Likes: {blog.likes}</p>
@@ -19,9 +27,21 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
           {blog.url}
         </a>
       </p>
-      <input type="hidden" name="id" value={blog.id} />
-      <button type="submit">Like</button>
-    </form>
+      <form action={likeBlog}>
+        <input type="hidden" name="id" value={blog.id} />
+        <button type="submit">Like</button>
+      </form>
+      {user && !isOwner && (
+        readingListEntry ? (
+          <p>In your reading list</p>
+        ) : (
+          <form action={addBlogToReadingList}>
+            <input type="hidden" name="blogId" value={blog.id} />
+            <button type="submit">Add to reading list</button>
+          </form>
+        )
+      )}
+    </div>
   );
 };
 
