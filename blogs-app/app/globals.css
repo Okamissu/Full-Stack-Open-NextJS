@@ -68,3 +68,53 @@ body {
     @apply text-blue-900 underline italic;
   }
 }
+
+.markdown{
+  margin: 1rem
+}
+
+.markdown h1 {
+  font-size: 1.5rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.markdown h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.markdown h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.markdown p {
+  font-size: 1rem;
+  margin: 1rem 0;
+  line-height: 1.7;
+}
+
+.markdown a {
+  font-size: 1rem;
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.markdown a:hover {
+  color: #2563eb;
+}
+
+.markdown ul {
+  padding-left: 1.5rem;
+  line-height: 1.25;
+  list-style-type: disc;
+}
+
+.markdown li {
+  margin: 0.5rem 0;
+}
+
+.markdown hr {
+  margin: 2rem 0;
+  opacity: 0.2;
+}
