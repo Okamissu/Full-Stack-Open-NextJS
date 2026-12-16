@@ -22,6 +22,9 @@ const NavBar = () => {
           <Link className="linkBtn" href="/blogs/new">
             Create New
           </Link>
+          <Link className="linkBtn" href="/me">
+            Me
+          </Link>
           <button onClick={() => signOut()}>Logout</button>
           {' | '}
           <em>{session.user?.name} logged in</em>

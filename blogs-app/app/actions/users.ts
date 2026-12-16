@@ -5,6 +5,8 @@ import { eq } from 'drizzle-orm';
 import { users } from '@/db/schema';
 import bcrypt from 'bcryptjs';
 import { redirect } from 'next/navigation';
+import { auth } from '@/auth';
+import { revalidatePath } from 'next/cache';
 
 export const registerUser = async (
   prevState: { errors: Record<string, string> },
@@ -47,4 +49,29 @@ export const registerUser = async (
   await db.insert(users).values({ username, name, passwordHash });
 
   redirect('/login');
+};
+
+export const generateToken = async () => {
+  const session = await auth();
+
+  if (!session?.user) redirect('/login');
+
+  const username = session.user.email;
+  if (!username) {
+    throw new Error('Authenticated user has no username');
+  }
+
+  const token = crypto.randomUUID();
+
+  const [updatedUser] = await db
+    .update(users)
+    .set({ token })
+    .where(eq(users.username, username))
+    .returning({ id: users.id });
+
+  if (!updatedUser) {
+    throw new Error('Authenticated user not found');
+  }
+
+  revalidatePath('/me');
 };

@@ -15,6 +15,13 @@
       "when": 1796986761581,
       "tag": "0001_early_silver_surfer",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797417529510,
+      "tag": "0002_dapper_anthem",
+      "breakpoints": true
     }
   ]
 }

@@ -23,7 +23,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         if (!user || !user.passwordHash) return null;
 
-        const isValid = bcrypt.compare(credentials.password as string, user.passwordHash);
+        const isValid = await bcrypt.compare(
+          credentials.password as string,
+          user.passwordHash,
+        );
 
         if (!isValid) return null;
 
