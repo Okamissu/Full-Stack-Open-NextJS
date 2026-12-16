@@ -9,12 +9,15 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   if (!blog) notFound();
 
   return (
-    <form action={likeBlog} className="flex flex-col items-start">
+    <form action={likeBlog} className="flex flex-col items-start card">
       <h2>{blog.title}</h2>
       <p>Author: {blog.author}</p>
       <p>Likes: {blog.likes}</p>
       <p>
-        URL: <a href={blog.url}>{blog.url}</a>
+        URL:{' '}
+        <a className="externalLink" href={blog.url}>
+          {blog.url}
+        </a>
       </p>
       <input type="hidden" name="id" value={blog.id} />
       <button type="submit">Like</button>

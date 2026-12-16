@@ -22,13 +22,13 @@ const Blogs = async ({ searchParams }: { searchParams: Promise<{ title?: string 
       </form>
       <dl className="flex flex-col gap-2">
         {blogs.map((blog) => (
-          <div key={blog.id}>
+          <div className="card" key={blog.id}>
             <dt className="text-lg">
               <Link href={`/blogs/${blog.id}`}>
                 {blog.title} | {blog.author} | {blog.likes} likes
               </Link>
             </dt>
-            <dd className="italic">
+            <dd className="externalLink">
               <a href={blog.url}> {blog.url}</a>
             </dd>
           </div>

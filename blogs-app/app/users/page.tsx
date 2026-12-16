@@ -5,7 +5,7 @@ const Users = async () => {
   const users = await getUsers();
 
   return (
-    <div>
+    <div className="card">
       <h2>Users</h2>
       <ul>
         {users.map((user) => (

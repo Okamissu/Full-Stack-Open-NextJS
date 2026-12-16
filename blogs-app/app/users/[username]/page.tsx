@@ -11,7 +11,7 @@ const UserPage = async ({ params }: { params: Promise<{ username: string }> }) =
   }
 
   return (
-    <div>
+    <div className="card">
       <h2>{user.name}</h2>
       <p>Username: {user.username}</p>
       <h3>Blogs</h3>

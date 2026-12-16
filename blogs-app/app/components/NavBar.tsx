@@ -8,24 +8,32 @@ const NavBar = () => {
 
   return (
     <nav>
-      <Link href="/">Home</Link>
-      {' | '}
-      <Link href="/blogs">Blogs</Link>
-      {' | '}
-      <Link href="/users">Users</Link>
-      {' | '}
+      <Link className="linkBtn" href="/">
+        Home
+      </Link>
+      <Link className="linkBtn" href="/blogs">
+        Blogs
+      </Link>
+      <Link className="linkBtn" href="/users">
+        Users
+      </Link>
       {session ? (
         <>
-          <Link href="/blogs/new">Create New</Link>
-          {' | '}
-          <em>{session.user?.name} logged in</em>{' '}
+          <Link className="linkBtn" href="/blogs/new">
+            Create New
+          </Link>
           <button onClick={() => signOut()}>Logout</button>
+          {' | '}
+          <em>{session.user?.name} logged in</em>
         </>
       ) : (
         <>
-          <Link href="/login">Login</Link>
-          {' | '}
-          <Link href="/register">Register</Link>
+          <Link className="linkBtn" href="/login">
+            Login
+          </Link>
+          <Link className="linkBtn" href="/register">
+            Register
+          </Link>
         </>
       )}
     </nav>

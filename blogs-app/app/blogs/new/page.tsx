@@ -25,7 +25,7 @@ export default function NewBlog() {
   return (
     <div>
       <h2>Add a new blog</h2>
-      <form action={formAction} className="flex flex-col gap-2 items-start">
+      <form action={formAction} className="flex flex-col gap-2 items-start card">
         <label>
           Title <input type="text" name="title" defaultValue={state.values?.title} />
         </label>
