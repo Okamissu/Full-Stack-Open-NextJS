@@ -17,9 +17,9 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
     user && !isOwner ? await getReadingListEntry(user.id, blog.id) : undefined;
 
   return (
-    <div className="flex flex-col items-start card">
-      <h2>{blog.title}</h2>
-      <p>Author: {blog.author}</p>
+    <div className="flex flex-col items-start card" data-testid="blog-detail">
+      <h2 data-testid="blog-title">{blog.title}</h2>
+      <p data-testid="blog-author">Author: {blog.author}</p>
       <p>Likes: {blog.likes}</p>
       <p>
         URL:{' '}
@@ -37,7 +37,9 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
         ) : (
           <form action={addBlogToReadingList}>
             <input type="hidden" name="blogId" value={blog.id} />
-            <button type="submit">Add to reading list</button>
+            <button data-testid="add-to-reading-list-button" type="submit">
+              Add to reading list
+            </button>
           </form>
         )
       )}

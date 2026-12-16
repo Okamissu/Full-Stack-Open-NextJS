@@ -12,10 +12,10 @@ const NavBar = () => {
         Home
       </Link>
       <Link className="linkBtn" href="/blogs">
-        Blogs
+        blogs
       </Link>
       <Link className="linkBtn" href="/users">
-        Users
+        users
       </Link>
       {session ? (
         <>
@@ -23,7 +23,7 @@ const NavBar = () => {
             Create New
           </Link>
           <Link className="linkBtn" href="/me">
-            Me
+            me
           </Link>
           <button onClick={() => signOut()}>Logout</button>
           {' | '}
@@ -32,10 +32,10 @@ const NavBar = () => {
       ) : (
         <>
           <Link className="linkBtn" href="/login">
-            Login
+            login
           </Link>
           <Link className="linkBtn" href="/register">
-            Register
+            register
           </Link>
         </>
       )}

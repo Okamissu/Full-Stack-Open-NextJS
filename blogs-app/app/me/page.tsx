@@ -30,48 +30,70 @@ export default async function MePage() {
   return (
     <main className="card w-full max-w-3xl">
       <h1>My account</h1>
-      <dl className="grid gap-2 sm:grid-cols-2">
+      <dl className="grid gap-2 sm:grid-cols-2" data-testid="user-profile">
         <div>
           <dt className="font-semibold">Name</dt>
-          <dd className="ml-0">{user.name}</dd>
+          <dd className="ml-0" data-testid="user-name">
+            {user.name}
+          </dd>
         </div>
         <div>
           <dt className="font-semibold">Username</dt>
-          <dd className="ml-0">{user.email}</dd>
+          <dd className="ml-0" data-testid="user-username">
+            {user.email}
+          </dd>
         </div>
       </dl>
 
-      <section>
+      <section data-testid="api-token-section">
         <h2>Personal API token</h2>
         <p>Generate a token to authenticate API requests as your account.</p>
-        <p className="break-all">
-          Current token: <code>{apiToken || 'No token generated'}</code>
-        </p>
+        {apiToken ? (
+          <p className="break-all" data-testid="token-display">
+            Current token: <code data-testid="api-token">{apiToken}</code>
+          </p>
+        ) : (
+          <p className="break-all">
+            Current token: <code data-testid="no-token-message">No token generated</code>
+          </p>
+        )}
         <form action={generateToken}>
-          <button type="submit">Generate API token</button>
+          <button data-testid="generate-token-button" type="submit">
+            Generate API token
+          </button>
         </form>
       </section>
 
-      <section>
+      <section data-testid="reading-list-section">
         <h2>Reading list</h2>
-        <h3>Unread</h3>
-        {unreadEntries.length ? (
-          <ul>
-            {unreadEntries.map((entry) => (
-              <li className="flex items-center gap-2" key={entry.id}>
-                <Link href={`/blogs/${entry.blog.id}`}>
-                  {entry.blog.title} | {entry.blog.author}
-                </Link>
-                <form action={markReadingListAsRead}>
-                  <input type="hidden" name="entryId" value={entry.id} />
-                  <button className="my-1" type="submit">Mark as read</button>
-                </form>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>No unread blogs.</p>
-        )}
+        <div data-testid="unread-section">
+          <h3>Unread</h3>
+          {unreadEntries.length ? (
+            <ul>
+              {unreadEntries.map((entry) => (
+                <li className="flex items-center gap-2" key={entry.id}>
+                  <Link href={`/blogs/${entry.blog.id}`}>
+                    {entry.blog.title} | {entry.blog.author}
+                  </Link>
+                  <form action={markReadingListAsRead}>
+                    <input type="hidden" name="entryId" value={entry.id} />
+                    <button
+                      className="my-1"
+                      data-testid={`mark-read-${entry.id}`}
+                      type="submit"
+                    >
+                      Mark as read
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+          ) : readingList.length === 0 ? (
+            <p data-testid="empty-reading-list">No unread blogs.</p>
+          ) : (
+            <p data-testid="no-unread-blogs">No unread blogs.</p>
+          )}
+        </div>
 
         <h3>Read</h3>
         {readEntries.length ? (

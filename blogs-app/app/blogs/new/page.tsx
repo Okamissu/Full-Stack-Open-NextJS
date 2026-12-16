@@ -44,7 +44,9 @@ export default function NewBlog() {
           />
         </label>
         {state.errors.url && <p className="text-red-700">{state.errors.url}</p>}
-        <button type="submit">Add</button>
+        <button data-testid="create-blog-button" type="submit">
+          Create
+        </button>
       </form>
     </div>
   );

@@ -17,7 +17,9 @@ export default function RegisterPage() {
           </label>
 
           {state.errors.username && (
-            <p className="text-red-700">{state.errors.username}</p>
+            <p className="text-red-700" data-testid="username-error">
+              {state.errors.username}
+            </p>
           )}
         </div>
         <div>
@@ -39,14 +41,18 @@ export default function RegisterPage() {
         </div>
         <div>
           <label>
-            Confirm password
+            Confirm Password
             <input type="password" name="confirmPassword" />
           </label>
           {state.errors.confirmPassword && (
-            <p className="text-red-700">{state.errors.confirmPassword}</p>
+            <p className="text-red-700" data-testid="passwordConfirm-error">
+              {state.errors.confirmPassword}
+            </p>
           )}
         </div>
-        <button type="submit">Register</button>
+        <button data-testid="register-button" type="submit">
+          Register
+        </button>
       </form>
     </div>
   );

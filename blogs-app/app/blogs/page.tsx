@@ -14,13 +14,16 @@ const Blogs = async ({ searchParams }: { searchParams: Promise<{ title?: string 
       <form>
         <input
           aria-label="Search for a blog"
+          data-testid="filter-input"
           type="text"
           name="title"
           defaultValue={searchedTitle}
         />
-        <button type="submit">Search</button>
+        <button data-testid="search-button" type="submit">
+          Search
+        </button>
       </form>
-      <dl className="flex flex-col gap-2">
+      <dl className="flex flex-col gap-2" data-testid="blogs-list">
         {blogs.map((blog) => (
           <div className="card" key={blog.id}>
             <dt className="text-lg">
